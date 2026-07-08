@@ -14,37 +14,38 @@ Space weather events — geomagnetic storms, solar flares, and shifts in the KP 
 - **Detailed Event Log**: Sortable, color-coded (heatmap-style) table of recent events with begin time, event type, class type, and KP Index for granular inspection.
 
 🛠️ Technology Stack
-- **Data Processing**: Python (Pandas/NumPy) for ingestion, cleaning, and KP Index anomaly scoring
-- **Forecasting**: Time-series predictive model for Actual vs. Predicted KP Index analysis
-- **Dashboard/Visualization**: Interactive charts (line, pie, bar) and gauge components
+- **Language**: Python
+- **Data Processing**: Pandas/NumPy for ingestion, cleaning, and KP Index anomaly scoring
+- **Dashboard/Visualization**: Interactive dashboard (Streamlit) with Plotly-based charts (line, pie, bar) and gauge components
+- **Forecasting**: Time-series predictive logic for Actual vs. Predicted KP Index analysis
+- **Data Source**: `space_weather_unified.csv` — unified historical space weather event dataset
 - **Deployment**: Hosted via ngrok tunnel for shareable live access
 
-📂 Suggested Directory Structure
+📂 Directory Structure
 ```
 satellite-health-monitor/
-├── data/                     # Raw & processed space weather event datasets
-├── src/
-│   ├── ingestion/             # Data fetching & preprocessing scripts
-│   ├── anomaly_detection.py   # KP Index anomaly scoring logic
-│   ├── forecasting.py         # Predictive model for KP Index trend forecasting
-│   └── dashboard/              # Dashboard app & visualization components
-├── requirements.txt           # Python dependencies
-└── README.md                   # This file
+├── app.py                       # Main dashboard application (data loading, anomaly detection,
+│                                 # forecasting, and all visualizations)
+├── space_weather_unified.csv    # Unified space weather event dataset
+├── Screenshot 2026-02-01 080005.png   # Dashboard preview
+├── Screenshot 2026-02-01 080044.png   # Dashboard preview
+├── space_result.pdf              # Exported dashboard report
+└── README.md                     # This file
 ```
 
 ⚡ Quick Start Guide
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd satellite-health-monitor
+git clone https://github.com/Ayushi2006Sahu/<repo-name>.git
+cd <repo-name>
 
 # Install dependencies
 pip install -r requirements.txt
 
 # Run the dashboard
-python app.py
+streamlit run app.py
 ```
-Once running, open the dashboard URL in your browser to view live satellite health metrics.
+Once running, open the dashboard URL (typically `http://localhost:8501`) in your browser to view live satellite health metrics.
 
 📊 Sample Dashboard Snapshot
 As of the latest run, the dashboard tracked:
